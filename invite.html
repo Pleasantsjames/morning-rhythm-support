@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#201611">
+<title>Ten minutes before the scroll · Morning Rhythm</title>
+<meta property="og:title" content="What if we gave ourselves the first ten minutes?">
+<meta property="og:description" content="Three things you’re grateful for. Ten quiet minutes. Start tomorrow with a friend on Morning Rhythm.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#382317,transparent 55%),#201611;color:#f4e4d0;font:16px/1.5 -apple-system,system-ui,sans-serif;text-align:center}main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:465px;padding:36px 26px;margin:auto}small{font:600 11px system-ui;letter-spacing:4px;color:#cfb79d}svg{width:100%;max-height:145px;margin:30px auto 8px}h1{font:normal 40px/1.08 'Bradley Hand',Georgia,serif;letter-spacing:-1px;margin:18px auto 12px;text-wrap:balance}p{color:#d0bda8;margin:0 auto 24px;text-wrap:pretty}a,button{font:600 16px system-ui;display:block;text-decoration:none;background:#4b3021;border:1px solid #906044;color:#ffd096;padding:15px;width:100%;border-radius:50px;margin:6px auto;cursor:pointer}button{background:transparent;border-color:#614636}footer{padding-top:14px;margin-top:15px;border-top:1px solid #584030;font-size:14px;color:#c5b199}footer a{display:inline;background:none;border:none;padding:0;font-size:14px;text-decoration:underline;white-space:nowrap}footer p{margin:6px auto 12px}code{overflow-wrap:anywhere;user-select:all} [hidden]{display:none!important}
+</style>
+<main><small>MORNING RHYTHM</small>
+<svg viewBox="0 0 340 130" aria-hidden="true">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffd499"/><stop offset="1" stop-color="#c86e47"/></linearGradient></defs>
+<g stroke="#d59a67" fill="none" stroke-width=".9" id="rays"></g>
+<path fill="url(#sun)" d="M128 84a42 42 0 0 1 84 0Z"/>
+<path d="M0 84H340 M135 89H204 M149 94H194 M144 99H188 M158 104H186 M160 109H178 M167 114H175" fill="none" stroke="#e7ad78"/>
+</svg>
+<h1 id="title">Ten minutes before the scroll?</h1>
+<p id="pitch">Three things you’re grateful for. Ten quiet minutes. A short reading. Start tomorrow together.</p>
+<a id="open" hidden>Open Morning Rhythm</a>
+<button id="copy" hidden>Copy invitation</button>
+<footer><strong>Need the app?</strong>
+<p>Morning Rhythm is in private testing. If you’ve received a beta invitation from Apple, install it through <a href="https://testflight.apple.com/">TestFlight</a>. Otherwise, <a href="https://apps.apple.com/app/id6852578904">check the App Store</a> when it launches.</p>
+<p id="back">After installing, return to this link to pick up your invitation.</p>
+<code id="fallback" hidden></code>
+</footer></main>
+<script>
+const el=id=>document.getElementById(id)
+for(let i=1;i<32;i++){
+ const line=document.createElementNS('http://www.w3.org/2000/svg','path'),a=i*Math.PI/32
+ const point=r=>[170+Math.cos(a)*r,84-Math.sin(a)*r].join(' ')
+ line.setAttribute('d','M'+point(47)+'L'+point(i%2?58:73))
+ el('rays').append(line)
+}
+function showInvite(){
+ const fragment=location.hash||location.pathname.replace(/^\/join\//,'#join/')
+ const m=/^#(friend|join)\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.exec(fragment)
+ if(!m){
+  el('title').textContent='This invitation is incomplete.'
+  el('pitch').textContent='Ask your friend to send the full link again.'
+  el('open').hidden=el('copy').hidden=el('back').hidden=true
+  return
+ }
+ const kind=m[1].toLowerCase(),friend=kind==='friend'
+ el('open').hidden=el('copy').hidden=el('back').hidden=false
+ el('title').textContent=friend?'Ten minutes before the scroll?':'Your morning crew is waiting.'
+ el('open').textContent=friend?'Open to add a friend':'Preview the group'
+ el('open').href=(friend?'morningritual://friend/':'morningritual://join/')+m[2]
+ el('copy').onclick=async()=>{
+   try{await navigator.clipboard.writeText(location.href);el('copy').textContent='Invitation copied'}
+   catch{el('fallback').hidden=false;el('fallback').textContent=location.href}
+ }
+ el('back').textContent='After installing, come back here or paste the link in '+(friend?'Friends':'Groups')+'. You decide whether to join.'
+}
+showInvite()
+addEventListener('hashchange',()=>location.reload())
+</script></html>
